@@ -1,9 +1,6 @@
 package spike;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
@@ -32,8 +29,8 @@ public class Day1Part2WithoutEclipseCollections {
 
     @SuppressWarnings("SameParameterValue")
     private static List<String> readInputLines(String name) throws IOException {
-        try (var in = new BufferedReader(new InputStreamReader(requireNonNull(Day1Part2WithoutEclipseCollections.class.getResourceAsStream(name)), UTF_8))) {
-            return in.lines().toList();
+        try (var in = requireNonNull(Day1Part2WithoutEclipseCollections.class.getResourceAsStream(name))) {
+            return new String(in.readAllBytes(), UTF_8).lines().toList();
         }
     }
 }

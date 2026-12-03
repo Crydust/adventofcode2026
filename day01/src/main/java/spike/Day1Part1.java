@@ -2,11 +2,8 @@ package spike;
 
 import org.eclipse.collections.api.factory.primitive.IntIntMaps;
 import org.eclipse.collections.api.map.primitive.MutableIntIntMap;
-import org.eclipse.collections.api.set.primitive.MutableIntSet;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -34,8 +31,8 @@ public class Day1Part1 {
 
     @SuppressWarnings("SameParameterValue")
     private static List<String> readInputLines(String name) throws IOException {
-        try (var in = new BufferedReader(new InputStreamReader(requireNonNull(Day1Part1.class.getResourceAsStream(name)), UTF_8))) {
-            return in.lines().toList();
+        try (var in = requireNonNull(Day1Part1.class.getResourceAsStream(name))) {
+            return new String(in.readAllBytes(), UTF_8).lines().toList();
         }
     }
 }
