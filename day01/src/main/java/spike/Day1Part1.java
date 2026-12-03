@@ -16,8 +16,9 @@ import static java.util.Objects.requireNonNull;
 public class Day1Part1 {
     static void main() throws IOException {
 //        List<String> lines = readInputLines("/example.txt");
+        List<String> lines = readInputLines("/input.txt");
         MutableIntIntMap frequencyOfIds = IntIntMaps.mutable.empty();
-        readInputLines("/input.txt").stream()
+        lines.stream()
                 .mapToInt(Integer::parseInt)
                 .forEach(id -> frequencyOfIds.updateValue(id, 0, count -> count + 1));
         int thirdHighestFrequency = frequencyOfIds.values()
@@ -25,7 +26,7 @@ public class Day1Part1 {
                 .toReversed()
                 .get(2);
         AtomicInteger product = new AtomicInteger(1);
-        frequencyOfIds.select((_, b) -> b >= thirdHighestFrequency)
+        frequencyOfIds.select((_, frequency) -> frequency >= thirdHighestFrequency)
                 .keySet()
                 .each(id -> product.set(product.get() * id));
         System.out.println(product.get());
